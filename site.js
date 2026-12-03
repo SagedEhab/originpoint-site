@@ -451,7 +451,7 @@
   canvas.setAttribute('aria-hidden','true'); cover.prepend(canvas);
   const ctx=canvas.getContext('2d'); if(!ctx)return;
   let w=0,h=0,dpr=1,t=0,raf=0,last=0,visible=true,pointer=null,tilt={x:0,y:0},pulses=[];
-  const ink='226,213,187';
+  const ink='247,243,236';
   function resize(){const r=cover.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);draw();}
   function draw(){
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);

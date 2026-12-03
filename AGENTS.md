@@ -39,18 +39,19 @@ Colours (CSS custom properties at `:root`):
 
 | Token | Hex | Use |
 |---|---|---|
-| Deep burgundy | `#5A0012` | logo, headings, accents, hairlines |
-| Near-black ink | `#2A0009` | dark fields, display type |
-| Lighter ink | `#7A2333` | numerals, hairlines on dark fields |
-| Pale sky blue | `#BFD5F2` | hero field |
-| Deep plate blue | `#6E9BD4` | large rich fields |
-| Pale wash | `#E4EDF9` | quiet blue fields |
-| Soft ivory | `#F7F3EC` | header, cards, paper sections |
+| Cassis | `#351E28` | logo, headings, accents, hairlines, hero and page-header fields |
+| Deep cassis | `#211218` | darkest fields, display type (a shade of Cassis) |
+| Wasabi | `#E9F056` | accents and buttons on dark fields, highlight fields (the "Why" field) |
+| Cool Blue | `#D7EFFF` | quiet fields |
+| Vert Sauge (sage) | `#AEB8A0` | mid-tone field, hairlines and numerals on dark fields |
+| Soft ivory | `#F7F3EC` | header, cards, paper sections, type on dark fields |
 | Warm paper | `#EFE8DC` | letter-like fields |
 | Muted charcoal | `#26242A` | body copy on light fields |
 
-- **Type:** Playfair Display throughout, body at 1.7 line-height, body lines under 75
-  characters.
+No other colours. Orange Topaze (`#FF5C34`) and the old burgundy/blue palette are retired.
+
+- **Type:** Cormorant Garamond for headlines, the logo and numerals; Newsreader for body
+  text. Body at 1.7 line-height, body lines under 75 characters.
 - **Logo lockup:** "Origin" bold roman + "Point" italic, set tight with no space between.
   "Point" stays italic wherever the name appears in display type.
 - **Voice:** confident, considered, timeless. Clear over clever. Sentence case, no ALL CAPS,

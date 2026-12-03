@@ -24,9 +24,9 @@
   /* Brand colours */
   --color-burgundy: #351E28;    /* Cassis: logo, headings, accents, hairlines */
   --color-ink: #211218;         /* Deep cassis ink (a shade of Cassis): dark fields, display type */
-  --color-ink-light: #FF5C34;   /* Orange Topaze: hairlines and numerals on dark fields */
+  --color-ink-light: #AEB8A0;   /* Vert Sauge: hairlines and numerals on dark fields */
   --color-sky: #E9F056;         /* Wasabi: headlines, rings and buttons on dark fields, highlight cards */
-  --color-plate: #FF5C34;       /* Orange Topaze: large rich fields, dark text on it */
+  --color-plate: #E9F056;       /* Wasabi: large rich fields (the "Why" field), dark text on it */
   --color-wash: #D7EFFF;        /* Cool Blue: quiet fields */
   --color-sage: #AEB8A0;       /* Vert Sauge: a secondary mid-tone field, dark text on it */
   --color-ivory: #F7F3EC;      /* Soft Ivory — header, cards, paper sections */
@@ -301,7 +301,7 @@ input, button, select, textarea {
 .section--paper { background-color: var(--color-paper); }
 .section--wash  { background-color: var(--color-wash); }
 
-/* The plate class holds Orange Topaze (the "Why" field) */
+/* The plate class holds Wasabi (the "Why" field) */
 .section--plate {
   background-color: var(--color-plate);
   --text: var(--color-ink);
@@ -833,7 +833,7 @@ input, button, select, textarea {
 
 
 /* --------------------------------------------------------------------------
-   8. Why OriginPoint — the Orange Topaze field
+   8. Why OriginPoint — the Wasabi field
    -------------------------------------------------------------------------- */
 .reasons {
   display: grid;

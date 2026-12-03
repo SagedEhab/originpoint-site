@@ -39,8 +39,8 @@
 
 /* tints: each palette colour at low strength on ivory; bars are the full colour */
 .caps__item:nth-child(1) { --bar: var(--color-sky);   --tint: #F4F2C7; }
-.caps__item:nth-child(2) { --bar: var(--color-plate); --tint: #F9D5C7; }
-.caps__item:nth-child(3) { --bar: #8FCDF2;           --tint: #E7F1F6; }
+.caps__item:nth-child(2) { --bar: var(--color-burgundy); --tint: #E9E3E5; }
+.caps__item:nth-child(3) { --bar: var(--color-wash);  --tint: #EEF7FD; }
 .caps__item:nth-child(4) { --bar: var(--color-sage);  --tint: #E1E1D5; }
 
 .caps__no {
@@ -159,7 +159,7 @@
   justify-content: space-between;
   z-index: 2;
   margin: 0;
-  color: var(--color-ink-light);
+  color: var(--color-sky);
   font-family: var(--font-display);
   /* as big as the height allows, but never wider than the stage: --chars is the longest line */
   font-size: clamp(2rem, min(calc(var(--wh) * 0.135), calc(82cqw / var(--chars, 10) / 0.5)), 9rem);

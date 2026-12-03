@@ -24,7 +24,7 @@
   --cine-fg: var(--color-ink);
   --cine-fg-soft: var(--color-charcoal);
   --cine-accent: var(--color-burgundy);
-  --cine-bg: #0c0c0c;
+  --cine-bg: var(--color-ink);
   --cine-x: max(var(--gutter), 5.5vw);
   position: relative;
   background-color: var(--color-ivory);
@@ -752,7 +752,7 @@
 /* Keep copy and architecture separate on wide screens, including fullscreen. */
 @media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1) and (min-width: 56em) {
   .js .cine:not(.cine--static) .cine__stage { left: 38%; }
-  .js .cine:not(.cine--static) .cine__pin { background-color: #0c0c0c; transition: background-color 400ms ease; }
+  .js .cine:not(.cine--static) .cine__pin { background-color: var(--color-ink); transition: background-color 400ms ease; }
   .js .cine:not(.cine--static)[data-tone="dark"] .cine__pin { background-color: var(--color-ivory); }
   .js .cine:not(.cine--static) .cine__block,
   .js .cine:not(.cine--static) .cine__scene[data-scene="6"] .cine__block {

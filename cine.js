@@ -378,7 +378,7 @@
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#0c0c0c'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#211218'; ctx.fillRect(0, 0, W, H);
 
     var k0 = imgs.k0, k1 = imgs.k1, k2 = imgs.k2, k3 = imgs.k3, k4 = imgs.k4, k6 = imgs.k6;
 
