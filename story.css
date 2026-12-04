@@ -456,7 +456,8 @@
 /* --------------------------------------------------------------------------
    Parallax drifters elsewhere on the page (set by story.js, translate only)
    -------------------------------------------------------------------------- */
-.has-drift { overflow: clip; }
+/* Clip whatever holds a drifter, even when story.js does not run (reduced motion, no JS) */
+.has-drift, :has(> .drift) { overflow: clip; }
 
 .drift {
   position: absolute;
@@ -564,7 +565,7 @@
   z-index: 2;
   max-width: 34ch;
   margin: 0 0 clamp(0.75rem, 3svh, 1.75rem);
-  font-size: clamp(1.05rem, 0.8rem + 0.8vw, 1.45rem);
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem);
   font-weight: 500;
   line-height: 1.4;
   text-wrap: pretty;

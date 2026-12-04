@@ -301,10 +301,10 @@
   .stamp.is-next { --x: 104%; --y: 64%; --s: 0.6; }
   .stamp.is-far { --x: 140%; --y: 40%; opacity: 0; pointer-events: none; }
   .stamp__in { inset: 8% 7%; gap: 0.25rem; }
-  .stamp__top { font-size: 0.75rem; }
-  .stamp__name { font-size: 0.8125rem; }
+  .stamp__top { font-size: 0.875rem; }
+  .stamp__name { font-size: 0.9375rem; }
   .wall__caption { padding-bottom: 0.75rem; }
-  .cap__desc { font-size: 0.875rem; }
+  .cap__desc { font-size: 1rem; }
 }
 
 @media (max-width: 47.99em) and (max-height: 700px) {

@@ -467,11 +467,11 @@
       }
     }
     for(let meridian=0;meridian<3;meridian++){ctx.beginPath();for(let i=0;i<=128;i++){const a=i/128*Math.PI*2,m=meridian*Math.PI/3+t*.04;const p=project(R*Math.cos(a)*Math.cos(m),R*Math.sin(a),R*Math.cos(a)*Math.sin(m));if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}ctx.strokeStyle='rgba('+ink+',.15)';ctx.stroke();}
-    const satellite=project(R*Math.cos(t*.24),0,R*Math.sin(t*.24));ctx.beginPath();ctx.arc(satellite[0],satellite[1],4,0,Math.PI*2);ctx.fillStyle='rgba('+ink+',.65)';ctx.fill();
+    const satellite=project(R*Math.cos(t*.24),0,R*Math.sin(t*.24));ctx.beginPath();ctx.arc(satellite[0],satellite[1],4,0,Math.PI*2);ctx.fillStyle='rgba('+ink+','+(w<700?.3:.65)+')';ctx.fill();
     ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
     pulses.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.strokeStyle='rgba('+ink+','+Math.max(0,.4*(1-p.r/(R*2)))+')';ctx.stroke()});
     // An opaque protection field under text, softening toward the orbital side.
-    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,'+(w<700?.84:.9)+')';ctx.fillRect(0,0,w*(w<700?.75:.63),h);ctx.globalCompositeOperation='source-over';
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,'+(w<700?.7:.9)+')';ctx.fillRect(0,0,w*(w<700?1:.63),h);ctx.globalCompositeOperation='source-over';
   }
   function frame(now){raf=0;const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;const k=1-Math.pow(.98,dt*60);tilt.x+=((pointer?.x||0)-tilt.x)*k;tilt.y+=((pointer?.y||0)-tilt.y)*k;pulses=pulses.filter(p=>(p.r+=dt*150)<Math.min(w*.29,h*.43)*2);draw();start();}
   function start(){if(raf||reduced.matches||document.hidden||!visible)return;last=performance.now();raf=requestAnimationFrame(frame)}
