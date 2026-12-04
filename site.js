@@ -297,7 +297,7 @@
        when several arrive together), and the pull-quote rises once.
        The CSS only hides them when motion is allowed. */
     (function () {
-      var targets = document.querySelectorAll(".stage, .pullquote");
+      var targets = document.querySelectorAll(".tenet, .pullquote");
       function reveal(el, delay) {
         el.style.setProperty("--reveal-delay", delay + "ms");
         el.classList.add("is-inview");
