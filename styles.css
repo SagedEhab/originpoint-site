@@ -884,7 +884,7 @@ input, button, select, textarea {
 
 
 /* --------------------------------------------------------------------------
-   8. Why OriginPoint — the Indigo field
+   8. Why OriginPoint — warm black
    Five suppliers, wired to one centre, slide into it as the section scrolls
    past (--c 0→1, set by site.js), and the centre becomes "One point". The
    three reasons sit beside it. Without JS or with reduced motion --c stays 0:
@@ -901,14 +901,26 @@ input, button, select, textarea {
 .why__head .section-intro { max-width: 30em; }
 .why .eyebrow { color: var(--color-sky); }
 
-.why__figure { justify-self: center; width: min(100%, 26rem); }
+.why__figure { justify-self: center; width: min(100%, 26rem); text-align: center; }
+
+/* once merged, the names reappear together under the point */
+.why__caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  font-style: italic;
+  opacity: clamp(0, var(--c) * 3 - 2, 1);
+  transform: translateY(calc((1 - var(--c)) * 0.75rem));
+}
+.why__caption span:first-child { color: var(--color-ivory); font-size: var(--step--1); }
+.why__caption span:last-child { color: var(--color-sky); font-family: var(--font-display); font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); }
 .why__svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 .why__wire {
   stroke: var(--color-ivory);
   stroke-width: 1;
   stroke-dasharray: 3 5;
-  opacity: calc(0.45 * (1 - var(--c)));
+  opacity: calc(0.55 * clamp(0, (0.9 - var(--c)) / 0.4, 1));
 }
 
 .why__node {
@@ -917,11 +929,12 @@ input, button, select, textarea {
   transform-box: view-box;
 }
 
+/* names stay readable for most of the journey, then fade as they arrive */
 .why__node text {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 21px;
   font-style: italic;
-  opacity: calc(1 - var(--c) * 1.6);
+  opacity: clamp(0, (0.85 - var(--c)) / 0.3, 1);
 }
 
 .why__core { fill: var(--color-sky); }
@@ -981,16 +994,20 @@ input, button, select, textarea {
 .why__desc { max-width: 34ch; margin-top: 0.6rem; }
 
 @media (min-width: 56em) {
-  .why__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "head head" "figure list";
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: center;
+  /* heading, then the drawing centred on the page, then the three reasons side by side */
+  .why__head { justify-self: center; text-align: center; }
+  .why__head .section-intro { margin-inline: auto; }
+  .why__figure { width: min(100%, 36rem, 64svh); }
+
+  .why__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid rgba(247, 243, 236, 0.4);
   }
 
-  .why__head   { grid-area: head; }
-  .why__figure { grid-area: figure; width: min(100%, 34rem, 62svh); }
-  .why__list   { grid-area: list; }
+  .why__item { border-bottom: 0; padding: 2rem 1.75rem 2.25rem; }
+  .why__item:first-child { padding-left: 0; }
+  .why__item + .why__item { border-left: 1px solid rgba(247, 243, 236, 0.4); }
 }
 
 
@@ -1848,3 +1865,6 @@ summary::marker{color:var(--color-burgundy)}
 
 /* the rings section below is also warm black: a hairline keeps the two apart */
 .roadmap + .process-ripple { border-top: 1px solid var(--color-ink-light); }
+
+/* Home: the system section before Why is also warm black; a hairline keeps them apart */
+.section--ink + .why { border-top: 1px solid var(--color-ink-light); }
