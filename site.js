@@ -233,6 +233,61 @@
       resize();
       start();
     })();
+    /* ---------- The climb (process page) ----------
+       Sets --p (0-1) from how far the section has scrolled through the
+       viewport; CSS draws the stair from it. Listens only while on screen.
+       Reduced motion: the stair is drawn in full and stays still. */
+    (function () {
+      var climb = document.querySelector("[data-climb]");
+      if (!climb) return;
+      var steps = Array.prototype.slice.call(climb.querySelectorAll(".climb__step"));
+      var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var raf = 0, listening = false;
+      function update() {
+        raf = 0;
+        var p = 1;
+        if (!rm.matches) {
+          var r = climb.getBoundingClientRect(), vh = window.innerHeight;
+          p = (vh * 0.8 - r.top) / Math.max(1, r.height * 0.8);
+          p = Math.min(1, Math.max(0, p));
+        }
+        climb.style.setProperty("--p", p.toFixed(4));
+        var reached = p * steps.length, current = -1;
+        steps.forEach(function (s, i) {
+          var lit = reached > i + 0.5;
+          s.classList.toggle("is-lit", lit);
+          if (lit) current = i;
+        });
+        steps.forEach(function (s, i) { s.classList.toggle("is-current", i === current); });
+      }
+      function request() { if (!raf) raf = requestAnimationFrame(update); }
+      function listen(on) {
+        if (on === listening) return;
+        listening = on;
+        window[on ? "addEventListener" : "removeEventListener"]("scroll", request, { passive: true });
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { listen(e[0].isIntersecting); request(); }).observe(climb);
+      } else { listen(true); }
+      window.addEventListener("resize", request);
+      if (rm.addEventListener) rm.addEventListener("change", request);
+      climb.classList.add("climb--live");
+      update();
+
+      // "See the plan" picks that stage in the roadmap above
+      climb.querySelectorAll("[data-plan-jump]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var b = document.querySelector('.stage-picker [data-plan="' + a.getAttribute("data-plan-jump") + '"]');
+          var target = document.getElementById("roadmap");
+          if (!b || !target) return;
+          e.preventDefault();
+          b.click();
+          target.scrollIntoView({ block: "start", behavior: rm.matches ? "auto" : "smooth" });
+          b.focus({ preventScroll: true });
+        });
+      });
+    })();
+
     /* ---------- The two scroll moments ----------
        Timeline rings appear as each stage enters the viewport (staggered
        when several arrive together), and the pull-quote rises once.
