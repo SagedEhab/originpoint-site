@@ -281,7 +281,7 @@
       // "See the plan" picks that stage in the roadmap above
       root.querySelectorAll("[data-plan-jump]").forEach(function (a) {
         a.addEventListener("click", function (e) {
-          var b = document.querySelector('.stage-picker [data-plan="' + a.getAttribute("data-plan-jump") + '"]');
+          var b = document.querySelector('#roadmap [data-plan="' + a.getAttribute("data-plan-jump") + '"]');
           var target = document.getElementById("roadmap");
           if (!b || !target) return;
           e.preventDefault();
@@ -493,8 +493,38 @@
     reduced.addEventListener('change', reset);
   });
 
+  // The journey track (process page): fill the line to the chosen stop, swap the big numeral, bring the cards in.
+  const journey = document.querySelector('.journey');
+  if (journey) {
+    const stops = [...journey.querySelectorAll('[data-plan]')];
+    const select = i => {
+      journey.style.setProperty('--sel', i);
+      stops.forEach((s, j) => s.classList.toggle('is-past', j < i));
+      document.getElementById('plan-num').textContent = '0' + (i + 1);
+      if (reduced.matches) return;
+      const big = journey.querySelector('.journey__big span');
+      big.getAnimations().forEach(a => a.cancel());
+      big.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      journey.querySelectorAll('.journey__title, .journey__card, .journey__cta').forEach((el, k) => {
+        el.getAnimations().forEach(a => a.cancel());
+        el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 60 + k * 70, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      });
+    };
+    stops.forEach((s, i) => {
+      s.addEventListener('click', () => select(i));
+      // Arrow keys move along the track
+      s.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = stops[(i + d + stops.length) % stops.length];
+        next.focus(); next.click();
+      });
+    });
+  }
+
   // Animate only deliberately changed content, never whole pages of scroll reveals.
-  const panels = [['[data-cap]', '.cap-result'], ['[data-plan]', '.plan-result'], ['[data-system]', '.system-result']];
+  const panels = [['[data-cap]', '.cap-result'], ['[data-system]', '.system-result']];
   panels.forEach(([selector, target]) => {
     document.querySelectorAll(selector).forEach(button => button.addEventListener('click', () => {
       const el = document.querySelector(target); if (!el || reduced.matches) return;
