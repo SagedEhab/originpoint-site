@@ -1807,7 +1807,7 @@ summary::marker{color:var(--color-burgundy)}
 }
 
 /* --------------------------------------------------------------------------
-   Process roadmap on the Indigo field: Khaki marks the path you have chosen,
+   Process roadmap on warm black: Khaki marks the path you have chosen,
    ivory carries the rest.
    -------------------------------------------------------------------------- */
 .roadmap .eyebrow,
@@ -1817,12 +1817,12 @@ summary::marker{color:var(--color-burgundy)}
 .roadmap .journey__fill { background-color: var(--color-sky); }
 .roadmap .journey__stop { color: var(--color-ivory); }
 .roadmap .journey__n { color: var(--color-sky); }
-.roadmap .journey__dot { border-color: var(--color-ivory); background-color: var(--color-plate); }
+.roadmap .journey__dot { border-color: var(--color-ivory); background-color: var(--color-ink); }
 .roadmap .journey__stop.is-past .journey__dot { border-color: var(--color-sky); background-color: var(--color-sky); }
 .roadmap .journey__stop[aria-pressed="true"] .journey__dot {
   border-color: var(--color-sky);
   background-color: var(--color-sky);
-  box-shadow: 0 0 0 4px var(--color-plate), 0 0 0 5px var(--color-sky);
+  box-shadow: 0 0 0 4px var(--color-ink), 0 0 0 5px var(--color-sky);
 }
 .roadmap .journey__stop[aria-pressed="true"] .journey__name { color: var(--color-sky); }
 
@@ -1845,3 +1845,6 @@ summary::marker{color:var(--color-burgundy)}
   color: var(--color-ink);
 }
 .roadmap .journey__cta:hover { background-color: transparent; color: var(--color-sky); }
+
+/* the rings section below is also warm black: a hairline keeps the two apart */
+.roadmap + .process-ripple { border-top: 1px solid var(--color-ink-light); }
