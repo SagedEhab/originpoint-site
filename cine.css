@@ -463,7 +463,7 @@
     right: 0;
     bottom: 0;
     height: 1px;
-    background-color: rgba(233, 240, 86, 0.25);
+    background-color: rgba(200, 199, 147, 0.25);
   }
 
   .js .cine:not(.cine--static) .cine__bar i {

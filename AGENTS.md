@@ -39,16 +39,17 @@ Colours (CSS custom properties at `:root`):
 
 | Token | Hex | Use |
 |---|---|---|
-| Cassis | `#351E28` | logo, headings, accents, hairlines, hero and page-header fields |
-| Deep cassis | `#211218` | darkest fields, display type (a shade of Cassis) |
-| Wasabi | `#E9F056` | accents and buttons on dark fields, highlight fields (the "Why" field) |
-| Cool Blue | `#D7EFFF` | quiet fields |
-| Vert Sauge (sage) | `#AEB8A0` | mid-tone field, hairlines and numerals on dark fields |
+| Aubergine | `#3F2548` | logo, headings, accents, hairlines, hero and page-header fields |
+| Warm black | `#24201A` | darkest fields, footer, display type |
+| Indigo | `#35369C` | the bold field (the "Why" field), ivory type on it |
+| Lavender | `#7C679E` | mid-tone field (ivory type), hairlines and numerals on dark fields |
+| Khaki | `#C8C793` | accents and buttons on dark fields, highlight cards |
+| Lavender mist | `#E4E0EE` | quiet fields (a tint of Lavender) |
 | Soft ivory | `#F7F3EC` | header, cards, paper sections, type on dark fields |
 | Warm paper | `#EFE8DC` | letter-like fields |
 | Muted charcoal | `#26242A` | body copy on light fields |
 
-No other colours. Orange Topaze (`#FF5C34`) and the old burgundy/blue palette are retired.
+No other colours. Earlier palettes (Cassis/Wasabi, Orange Topaze, burgundy/blue) are retired.
 
 - **Type:** Cormorant Garamond for headlines, the logo and numerals; Newsreader for body
   text. Body at 1.7 line-height, body lines under 75 characters.

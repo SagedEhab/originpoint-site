@@ -22,13 +22,13 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Brand colours */
-  --color-burgundy: #351E28;    /* Cassis: logo, headings, accents, hairlines */
-  --color-ink: #211218;         /* Deep cassis ink (a shade of Cassis): dark fields, display type */
-  --color-ink-light: #AEB8A0;   /* Vert Sauge: hairlines and numerals on dark fields */
-  --color-sky: #E9F056;         /* Wasabi: headlines, rings and buttons on dark fields, highlight cards */
-  --color-plate: #E9F056;       /* Wasabi: large rich fields (the "Why" field), dark text on it */
-  --color-wash: #D7EFFF;        /* Cool Blue: quiet fields */
-  --color-sage: #AEB8A0;       /* Vert Sauge: a secondary mid-tone field, dark text on it */
+  --color-burgundy: #3F2548;    /* Aubergine: logo, headings, accents, hairlines, page-header fields */
+  --color-ink: #24201A;         /* Warm black: darkest fields, display type */
+  --color-ink-light: #7C679E;   /* Lavender: hairlines and numerals on dark fields */
+  --color-sky: #C8C793;         /* Khaki: accents, rings and buttons on dark fields, highlight cards */
+  --color-plate: #35369C;       /* Indigo: the bold field (the "Why" field), ivory text on it */
+  --color-wash: #E4E0EE;        /* Lavender mist (a tint of Lavender): quiet fields */
+  --color-sage: #7C679E;       /* Lavender: a secondary mid-tone field, ivory text on it */
   --color-ivory: #F7F3EC;      /* Soft Ivory — header, cards, paper sections */
   --color-paper: #EFE8DC;      /* Warm paper — letter-like fields */
   --color-charcoal: #26242A;   /* Muted Charcoal — body copy on light fields */
@@ -277,7 +277,7 @@ input, button, select, textarea {
 }
 
 /* Fields, and the contextual colours each one sets */
-/* The "sky" class now holds Cassis (hero and page headers): light text, Wasabi accents */
+/* The "sky" class holds Aubergine (hero and page headers): light text, Khaki accents */
 .section--sky {
   background-color: var(--color-burgundy);
   --text: var(--color-ivory);
@@ -301,14 +301,14 @@ input, button, select, textarea {
 .section--paper { background-color: var(--color-paper); }
 .section--wash  { background-color: var(--color-wash); }
 
-/* The plate class holds Wasabi (the "Why" field) */
+/* The plate class holds Indigo (the "Why" field): ivory type */
 .section--plate {
   background-color: var(--color-plate);
-  --text: var(--color-ink);
-  --heading: var(--color-ink);
-  --accent: var(--color-ink);
-  --line: var(--color-ink);
-  --focus: var(--color-ink);
+  --text: var(--color-ivory);
+  --heading: var(--color-ivory);
+  --accent: var(--color-ivory);
+  --line: var(--color-ivory);
+  --focus: var(--color-ivory);
 }
 
 .section--ink {
@@ -833,7 +833,7 @@ input, button, select, textarea {
 
 
 /* --------------------------------------------------------------------------
-   8. Why OriginPoint — the Wasabi field
+   8. Why OriginPoint — the Indigo field
    -------------------------------------------------------------------------- */
 .reasons {
   display: grid;
@@ -977,7 +977,7 @@ input, button, select, textarea {
 .field__control--select {
   appearance: none;
   padding-right: 3rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23351E28' stroke-width='1.25'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%233F2548' stroke-width='1.25'/%3E%3C/svg%3E");
   background-position: right 1.125rem center;
   background-repeat: no-repeat;
   background-size: 0.875rem auto;

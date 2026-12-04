@@ -316,7 +316,7 @@
   var R_flow = route([dRecep, J, jOps, dOps]);
   var R_spine = route([L0, J, R0]);
 
-  var SKY = '233,240,86', IVORY = '247,243,236';   // Wasabi light, Soft Ivory
+  var SKY = '200,199,147', IVORY = '247,243,236';   // Khaki light, Soft Ivory
 
   function glowSpan(rt, t0, t1, a) {
     if (a < 0.01) return;
@@ -378,7 +378,7 @@
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#211218'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#24201A'; ctx.fillRect(0, 0, W, H);
 
     var k0 = imgs.k0, k1 = imgs.k1, k2 = imgs.k2, k3 = imgs.k3, k4 = imgs.k4, k6 = imgs.k6;
 

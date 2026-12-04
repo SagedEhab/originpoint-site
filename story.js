@@ -278,7 +278,7 @@
       var mp = el("path", { d: br.center, fill: "none", stroke: "#fff", "stroke-width": String(Math.max(40, s.wMax * 3)), "stroke-linecap": "round", "stroke-linejoin": "round" });
       m.appendChild(mp);
       defs.appendChild(m);
-      g.appendChild(el("path", { d: br.d, fill: "#E9F056", mask: "url(#hook-m" + i + ")" }));
+      g.appendChild(el("path", { d: br.d, fill: "#C8C793", mask: "url(#hook-m" + i + ")" }));
       var len = mp.getTotalLength();
       mp.style.strokeDasharray = len;
       mp.style.strokeDashoffset = (drawn || reduced.matches) ? 0 : len;

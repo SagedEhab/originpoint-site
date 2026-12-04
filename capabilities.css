@@ -38,10 +38,10 @@
 }
 
 /* tints: each palette colour at low strength on ivory; bars are the full colour */
-.caps__item:nth-child(1) { --bar: var(--color-sky);   --tint: #F4F2C7; }
-.caps__item:nth-child(2) { --bar: var(--color-burgundy); --tint: #E9E3E5; }
-.caps__item:nth-child(3) { --bar: var(--color-wash);  --tint: #EEF7FD; }
-.caps__item:nth-child(4) { --bar: var(--color-sage);  --tint: #E1E1D5; }
+.caps__item:nth-child(1) { --bar: var(--color-sky);   --tint: #EEEEDF; }
+.caps__item:nth-child(2) { --bar: var(--color-burgundy); --tint: #E8E2EA; }
+.caps__item:nth-child(3) { --bar: var(--color-wash);  --tint: #F2F0F7; }
+.caps__item:nth-child(4) { --bar: var(--color-sage);  --tint: #E2DDEA; }
 
 .caps__no {
   font-family: var(--font-display);
@@ -129,7 +129,7 @@
 
 .wall__more { color: var(--color-sky); }
 
-/* the dotted path: chunky dashes in Wasabi */
+/* the dotted path: chunky dashes in Khaki */
 .wall__path {
   position: absolute;
   inset: 0;
