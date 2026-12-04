@@ -1013,43 +1013,139 @@ input, button, select, textarea {
 
 /* --------------------------------------------------------------------------
    9. About — the dark field
-   A wide pull-quote, then a narrow column of prose inset from the left,
-   with the space to its right left open.
+   The pull-quote, then the story in three chapters side by side: the usual
+   way (scattered vendors), our way (a stack that grows on one foundation),
+   and what we do (the five areas). Each chapter has a small drawing.
    -------------------------------------------------------------------------- */
-.about {
-  display: grid;
-  row-gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+.about { display: grid; row-gap: clamp(1.5rem, 1rem + 2vw, 3rem); }
+
+.about__label {
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--color-sky);
 }
 
 .pullquote {
-  max-width: 17em;
-  color: var(--color-sky);
+  max-width: 20em;
+  color: var(--color-ivory);
   font-size: var(--step-quote);
   font-style: italic;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.about__body {
-  max-width: 30em;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--line);
+.pullquote span { color: var(--color-sky); }
+
+.story {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  border-top: 1px solid var(--color-ink-light);
+  padding-top: 2rem;
 }
 
-.about__body p + p {
-  margin-top: 1.25rem;
+.story__kicker {
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--color-sky);
 }
+
+.story__kicker span {
+  margin-right: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.6em;
+}
+
+.story__text { max-width: 34ch; margin-top: 1.25rem; }
+
+.story__art {
+  position: relative;
+  height: 9.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 01: four suppliers, scattered and unconnected */
+.story__scatter span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  padding: 0.35rem 0.85rem;
+  border: 1px dashed var(--color-ink-light);
+  color: var(--color-ivory);
+  font-size: var(--step--1);
+  font-style: italic;
+  transform: rotate(var(--r));
+}
+
+/* 02: one foundation, each new system stacked on it, the next one dashed */
+.story__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.story__stack span {
+  display: block;
+  padding: 0.1rem 0.75rem;
+  background-color: var(--color-sky);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.story__stack span:nth-child(2) { width: 58%; }
+.story__stack span:nth-child(3) { width: 70%; }
+.story__stack span:nth-child(4) { width: 84%; }
+.story__stack span:nth-child(5) { width: 100%; background-color: var(--color-ivory); }
+.story__stack .is-next {
+  width: 46%;
+  border: 1px dashed var(--color-sky);
+  background: none;
+  color: var(--color-sky);
+  font-style: italic;
+}
+
+/* 03: the five areas */
+.story__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: 0.5rem;
+}
+
+.story__chips li {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-sky);
+  color: var(--color-sky);
+  font-size: var(--step--1);
+}
+
+.story__chips li:first-child { background-color: var(--color-sky); color: var(--color-ink); }
 
 @media (min-width: 56em) {
-  .about {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 2rem;
+  .story {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
   }
 
-  .about > h2      { grid-column: 1 / -1; }
-  .pullquote       { grid-column: 1 / span 11; }
-  .about__body     { grid-column: 4 / span 5; padding-left: 2rem; }
+  .story__col { padding: 0 2rem 0.5rem; }
+  .story__col:first-child { padding-left: 0; }
+  .story__col:last-child { padding-right: 0; }
+  .story__col + .story__col { border-left: 1px solid var(--color-ink-light); }
+}
+
+@media (max-width: 55.99em) {
+  .story__stack, .story__chips { height: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .story__col { opacity: 0; transform: translateY(2rem); }
+  .js .story__col.is-inview { animation: rise-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both; }
 }
 
 
