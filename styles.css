@@ -1038,7 +1038,7 @@ input, button, select, textarea {
 
 .pullquote span { color: var(--color-sky); }
 
-.story {
+.chapters {
   display: grid;
   gap: 2.5rem;
   margin-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
@@ -1046,21 +1046,21 @@ input, button, select, textarea {
   padding-top: 2rem;
 }
 
-.story__kicker {
+.chapters__kicker {
   font-size: var(--step--1);
   font-style: italic;
   color: var(--color-sky);
 }
 
-.story__kicker span {
+.chapters__kicker span {
   margin-right: 0.4rem;
   font-family: var(--font-display);
   font-size: 1.6em;
 }
 
-.story__text { max-width: 34ch; margin-top: 1.25rem; }
+.chapters__text { max-width: 34ch; margin-top: 1.25rem; }
 
-.story__art {
+.chapters__art {
   position: relative;
   height: 9.5rem;
   margin: 1.25rem 0 0;
@@ -1069,7 +1069,7 @@ input, button, select, textarea {
 }
 
 /* 01: four suppliers, scattered and unconnected */
-.story__scatter span {
+.chapters__scatter span {
   position: absolute;
   left: var(--x);
   top: var(--y);
@@ -1082,14 +1082,14 @@ input, button, select, textarea {
 }
 
 /* 02: one foundation, each new system stacked on it, the next one dashed */
-.story__stack {
+.chapters__stack {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 4px;
 }
 
-.story__stack span {
+.chapters__stack span {
   display: block;
   padding: 0.1rem 0.75rem;
   background-color: var(--color-sky);
@@ -1098,11 +1098,11 @@ input, button, select, textarea {
   line-height: 1.45;
 }
 
-.story__stack span:nth-child(2) { width: 58%; }
-.story__stack span:nth-child(3) { width: 70%; }
-.story__stack span:nth-child(4) { width: 84%; }
-.story__stack span:nth-child(5) { width: 100%; background-color: var(--color-ivory); }
-.story__stack .is-next {
+.chapters__stack span:nth-child(2) { width: 58%; }
+.chapters__stack span:nth-child(3) { width: 70%; }
+.chapters__stack span:nth-child(4) { width: 84%; }
+.chapters__stack span:nth-child(5) { width: 100%; background-color: var(--color-ivory); }
+.chapters__stack .is-next {
   width: 46%;
   border: 1px dashed var(--color-sky);
   background: none;
@@ -1111,41 +1111,41 @@ input, button, select, textarea {
 }
 
 /* 03: the five areas */
-.story__chips {
+.chapters__chips {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-end;
   gap: 0.5rem;
 }
 
-.story__chips li {
+.chapters__chips li {
   padding: 0.35rem 0.85rem;
   border: 1px solid var(--color-sky);
   color: var(--color-sky);
   font-size: var(--step--1);
 }
 
-.story__chips li:first-child { background-color: var(--color-sky); color: var(--color-ink); }
+.chapters__chips li:first-child { background-color: var(--color-sky); color: var(--color-ink); }
 
 @media (min-width: 56em) {
-  .story {
+  .chapters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
   }
 
-  .story__col { padding: 0 2rem 0.5rem; }
-  .story__col:first-child { padding-left: 0; }
-  .story__col:last-child { padding-right: 0; }
-  .story__col + .story__col { border-left: 1px solid var(--color-ink-light); }
+  .chapters__col { padding: 0 2rem 0.5rem; }
+  .chapters__col:first-child { padding-left: 0; }
+  .chapters__col:last-child { padding-right: 0; }
+  .chapters__col + .chapters__col { border-left: 1px solid var(--color-ink-light); }
 }
 
 @media (max-width: 55.99em) {
-  .story__stack, .story__chips { height: auto; }
+  .chapters__stack, .chapters__chips { height: auto; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .story__col { opacity: 0; transform: translateY(2rem); }
-  .js .story__col.is-inview { animation: rise-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both; }
+  .js .chapters__col { opacity: 0; transform: translateY(2rem); }
+  .js .chapters__col.is-inview { animation: rise-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both; }
 }
 
 
