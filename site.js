@@ -233,32 +233,36 @@
       resize();
       start();
     })();
-    /* ---------- The climb (process page) ----------
-       Sets --p (0-1) from how far the section has scrolled through the
-       viewport; CSS draws the stair from it. Listens only while on screen.
-       Reduced motion: the stair is drawn in full and stays still. */
+    /* ---------- The ripple (process page) ----------
+       --p (0-1) follows the stage list past the middle of the screen: one
+       ring per stage. Listens only while on screen. Reduced motion: every
+       ring drawn, nothing moves. */
     (function () {
-      var climb = document.querySelector("[data-climb]");
-      if (!climb) return;
-      var steps = Array.prototype.slice.call(climb.querySelectorAll(".climb__step"));
+      var root = document.querySelector("[data-ripple]");
+      if (!root) return;
+      var stages = Array.prototype.slice.call(root.querySelectorAll(".ripple__stage"));
+      var rings = Array.prototype.slice.call(root.querySelectorAll(".ripple__ring"));
       var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var raf = 0, listening = false;
+      var raf = 0, listening = false, n = stages.length;
       function update() {
         raf = 0;
-        var p = 1;
+        var pos = n, current = -1;
         if (!rm.matches) {
-          var r = climb.getBoundingClientRect(), vh = window.innerHeight;
-          p = (vh * 0.8 - r.top) / Math.max(1, r.height * 0.8);
-          p = Math.min(1, Math.max(0, p));
+          var mid = window.innerHeight * 0.55;
+          pos = 0;
+          stages.forEach(function (s) {
+            var r = s.getBoundingClientRect();
+            pos += Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
+          });
+          current = Math.min(n - 1, Math.floor(pos));
+          if (pos <= 0) current = -1;
         }
-        climb.style.setProperty("--p", p.toFixed(4));
-        var reached = p * steps.length, current = -1;
-        steps.forEach(function (s, i) {
-          var lit = reached > i + 0.5;
-          s.classList.toggle("is-lit", lit);
-          if (lit) current = i;
+        root.style.setProperty("--p", (pos / n).toFixed(4));
+        stages.forEach(function (s, i) { s.classList.toggle("is-current", i === current); });
+        rings.forEach(function (g, i) {
+          g.classList.toggle("is-current", i === current);
+          g.classList.toggle("is-done", pos >= i + 1);
         });
-        steps.forEach(function (s, i) { s.classList.toggle("is-current", i === current); });
       }
       function request() { if (!raf) raf = requestAnimationFrame(update); }
       function listen(on) {
@@ -267,15 +271,15 @@
         window[on ? "addEventListener" : "removeEventListener"]("scroll", request, { passive: true });
       }
       if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (e) { listen(e[0].isIntersecting); request(); }).observe(climb);
+        new IntersectionObserver(function (e) { listen(e[0].isIntersecting); request(); }).observe(root);
       } else { listen(true); }
       window.addEventListener("resize", request);
       if (rm.addEventListener) rm.addEventListener("change", request);
-      climb.classList.add("climb--live");
+      root.classList.add("ripple--live");
       update();
 
       // "See the plan" picks that stage in the roadmap above
-      climb.querySelectorAll("[data-plan-jump]").forEach(function (a) {
+      root.querySelectorAll("[data-plan-jump]").forEach(function (a) {
         a.addEventListener("click", function (e) {
           var b = document.querySelector('.stage-picker [data-plan="' + a.getAttribute("data-plan-jump") + '"]');
           var target = document.getElementById("roadmap");

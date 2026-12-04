@@ -689,14 +689,7 @@ input, button, select, textarea {
 }
 
 
-/* --------------------------------------------------------------------------
-   7. How we work — the climb
-   Five steps rise left to right on the Indigo field. A Khaki line traces the
-   stair (riser, then tread) as the section scrolls through the viewport;
-   --p (0–1) is set by site.js. Without JS or with reduced motion, --p stays 1
-   and the whole stair is drawn. Narrow screens stack the steps, each one
-   stepping in a little further.
-   -------------------------------------------------------------------------- */
+/* Text for screen readers only */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -709,184 +702,174 @@ input, button, select, textarea {
   border: 0;
 }
 
-.process-climb .section-head h2 i { color: var(--color-sky); }
 
-.climb {
+/* --------------------------------------------------------------------------
+   7. How we work — the ripple
+   The five stages are rings spreading out from one point. On wide screens
+   the rings stay pinned beside the list; each ring draws itself (Khaki) as
+   its stage passes the middle of the screen, and that stage is marked.
+   site.js sets --p (0–1). Without JS, or with reduced motion, --p stays 1:
+   every ring is drawn and nothing moves. Phones pin a small version of the
+   rings above the list.
+   -------------------------------------------------------------------------- */
+.process-ripple .section-head h2 i { color: var(--color-sky); }
+
+.ripple {
   --p: 1;
   --n: 5;
-  --rise: clamp(2.5rem, 1rem + 4vw, 4.75rem);
-  --path: var(--color-sky);
-  margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  --arc: var(--color-sky);
+  position: relative;
+  display: grid;
+  margin-top: clamp(2rem, 1.5rem + 3vw, 4rem);
 }
 
-.climb__steps {
-  display: grid;
-  gap: 0;
+.ripple__figure {
+  position: sticky;
+  top: var(--header-height, 4.5rem);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding-block: 0.75rem;
+  background-color: var(--color-ink);
+  border-bottom: 1px solid var(--color-ink-light);
+}
+
+.ripple__svg {
+  display: block;
+  width: min(42vw, 11rem);
+  height: auto;
+  overflow: visible;
+}
+
+.ripple__ring {
+  --s: clamp(0, calc(var(--p) * var(--n) - var(--i)), 1);
+}
+
+.ripple__guide {
+  fill: none;
+  stroke: var(--color-ink-light);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.ripple__arc {
+  fill: none;
+  stroke: var(--arc);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--s));
+  transform: rotate(-90deg);
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+}
+
+/* a dot rides the leading edge of the ring being drawn */
+.ripple__tip {
+  fill: var(--arc);
+  opacity: 0;
+  transform: rotate(calc(var(--s) * 360deg));
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+}
+
+.ripple__label {
+  fill: var(--color-ink-light);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  text-anchor: middle;
+  transition: fill 300ms ease;
+}
+
+.ripple__origin { fill: var(--arc); }
+
+.ripple--live .ripple__ring.is-current .ripple__tip { opacity: 1; }
+.ripple--live .ripple__ring.is-current .ripple__label,
+.ripple__ring.is-done .ripple__label { fill: var(--arc); }
+.ripple--live .ripple__ring.is-current .ripple__arc { stroke-width: 2.5; }
+
+.ripple__stages {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.climb__step {
-  /* how far the line has travelled through this step: 0 → 1 */
-  --s: clamp(0, calc(var(--p) * var(--n) - var(--i)), 1);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-left: calc(var(--i) * clamp(0.75rem, 3vw, 1.5rem));
-  padding: 1.75rem 1.25rem 2rem 1.5rem;
-  background-color: rgba(247, 243, 236, calc(0.03 + var(--i) * 0.025));
-  transition: background-color 300ms ease;
+.ripple__stage {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-ink-light);
 }
 
-/* faint guide: the whole stair outline, always there */
-.climb__step::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 100%;
-  border-top: 1px solid rgba(247, 243, 236, 0.22);
-  border-left: 1px solid rgba(247, 243, 236, 0.22);
-  pointer-events: none;
-}
+.ripple__stage:last-child { border-bottom: 1px solid var(--color-ink-light); }
 
-/* the drawn path: riser first, then tread */
-.climb__step::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: calc(100% + 1px);
-  height: 2px;
-  background-color: var(--path);
-  transform-origin: left center;
-  transform: scaleX(clamp(0, calc(var(--s) * 2 - 1), 1));
-  pointer-events: none;
-}
-
-.climb__riser {
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 2px;
-  height: 100%;
-  background-color: var(--path);
-  transform-origin: center bottom;
-  transform: scaleY(clamp(0, calc(var(--s) * 2), 1));
-  pointer-events: none;
-}
-
-.climb__num {
+.ripple__num {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 2.2rem + 2.6vw, 4.5rem);
+  font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
   font-style: italic;
-  line-height: 0.9;
-  color: var(--path);
-  transition: color 400ms ease, opacity 400ms ease;
+  line-height: 1;
+  color: var(--color-ink-light);
+  transition: color 300ms ease;
 }
 
-.climb__when {
+.ripple__when { font-size: var(--step--1); font-style: italic; color: var(--color-sky); }
+
+.ripple__title {
+  margin-top: 0.25rem;
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--heading);
+  transition: color 300ms ease;
+}
+
+.ripple__desc { max-width: 40ch; margin-top: 0.75rem; }
+
+.ripple__go {
+  display: inline-block;
   margin-top: 1rem;
   font-size: var(--step--1);
   font-style: italic;
-}
-
-.climb__title {
-  margin-top: 0.35rem;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
-  font-weight: 400;
-  line-height: 1.12;
-  color: var(--heading);
-}
-
-.climb__desc {
-  max-width: 34ch;
-  margin-top: 0.75rem;
-}
-
-.climb__go {
-  margin-top: auto;
-  padding-top: 1.25rem;
-  font-size: var(--step--1);
-  font-style: italic;
-  color: var(--path);
-  text-decoration: underline;
+  color: var(--color-sky);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 
-.climb__go:hover { text-decoration-thickness: 2px; }
+.ripple__go:hover { text-decoration-thickness: 2px; }
 
-.climb__step:hover,
-.climb__step:focus-within { background-color: rgba(247, 243, 236, calc(0.08 + var(--i) * 0.025)); }
-
-/* The marker: where the line has reached */
-.climb__step.is-current .climb__riser::after {
-  content: "";
-  position: absolute;
-  top: -0.45rem;
-  left: -0.4rem;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background-color: var(--path);
-  box-shadow: 0 0 0 0.35rem var(--color-plate), 0 0 0 calc(0.35rem + 1px) var(--path);
-}
-
-/* Steps the line has not reached yet: numeral waits in Lavender */
-.climb--live .climb__step:not(.is-lit) .climb__num { color: var(--color-ink-light); }
-
-.climb__base {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(247, 243, 236, 0.22);
-  font-size: var(--step--1);
-  font-style: italic;
-}
+/* the stage now passing the middle of the screen */
+.ripple__stage.is-current .ripple__num,
+.ripple__stage.is-current .ripple__title { color: var(--color-sky); }
 
 @media (min-width: 56em) {
-  .climb__steps {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: stretch;
+  .ripple {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
   }
 
-  /* each step starts one rise higher than the one before */
-  .climb__step {
-    margin-left: 0;
-    margin-top: calc((var(--n) - 1 - var(--i)) * var(--rise));
-    padding: 1.5rem 1.1rem 1.75rem 1.25rem;
+  .ripple__figure {
+    top: calc(var(--header-height, 4.5rem) + 4vh);
+    height: calc(100svh - var(--header-height, 4.5rem) - 8vh);
+    align-items: center;
+    padding: 0;
+    background: none;
+    border: 0;
   }
 
-  .climb__desc { font-size: clamp(1rem, 0.9rem + 0.25vw, 1.125rem); line-height: 1.6; }
-  .climb__base { margin-top: 0; border-top-color: var(--path); }
-}
+  .ripple__svg { width: min(100%, 32rem, 70svh); }
+  .ripple__label { font-size: 13px; }
 
-/* Stacked steps read downward: tread first, then the riser down to the next step */
-@media (max-width: 55.99em) {
-  .climb__step::after { transform: scaleX(clamp(0, calc(var(--s) * 2), 1)); }
-  .climb__riser {
-    transform-origin: center top;
-    transform: scaleY(clamp(0, calc(var(--s) * 2 - 1), 1));
+  /* room to scroll: each stage holds the middle of the screen for a while */
+  .ripple--live .ripple__stage {
+    min-height: 42svh;
+    align-content: center;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .climb--live .climb__step.is-current .climb__riser::after {
-    animation: climb-pulse 2.4s ease-in-out infinite;
-  }
-}
-
-@keyframes climb-pulse {
-  0%, 100% { box-shadow: 0 0 0 0.35rem var(--color-plate), 0 0 0 calc(0.35rem + 1px) var(--path); }
-  50%      { box-shadow: 0 0 0 0.6rem var(--color-plate), 0 0 0 calc(0.6rem + 1px) var(--path); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .climb__step, .climb__num { transition: none; }
+  .ripple__num, .ripple__title, .ripple__label { transition: none; }
 }
 
 
