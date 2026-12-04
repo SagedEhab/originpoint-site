@@ -897,7 +897,7 @@ input, button, select, textarea {
   gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
 }
 
-.why__head { margin-bottom: 0; }
+.why__head { margin-bottom: 0; max-width: 46rem; }
 .why__head .section-intro { max-width: 30em; }
 .why .eyebrow { color: var(--color-sky); }
 
@@ -936,10 +936,14 @@ input, button, select, textarea {
   transform-origin: center;
 }
 
+/* outer rings ripple out last, quieter, and fill the drawing once the five have merged */
+.why__halo--2 { stroke-width: 1; opacity: calc(clamp(0, var(--c) * 2 - 0.7, 1) * 0.55); }
+.why__halo--3 { stroke-width: 1; stroke-dasharray: 2 6; opacity: calc(clamp(0, var(--c) * 2 - 1, 1) * 0.4); }
+
 .why__one {
   fill: var(--color-sky);
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 32px;
   font-style: italic;
   opacity: clamp(0, calc(var(--c) * 2 - 1), 1);
 }
@@ -978,14 +982,14 @@ input, button, select, textarea {
 
 @media (min-width: 56em) {
   .why__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas: "head head" "figure list";
     column-gap: clamp(3rem, 6vw, 6rem);
     align-items: center;
   }
 
   .why__head   { grid-area: head; }
-  .why__figure { grid-area: figure; width: min(100%, 30rem); }
+  .why__figure { grid-area: figure; width: min(100%, 34rem, 62svh); }
   .why__list   { grid-area: list; }
 }
 
@@ -1548,4 +1552,142 @@ summary::marker{color:var(--color-burgundy)}
 @media (prefers-reduced-motion: reduce) {
   .tenet, .tenet__glyph { transition: none; }
   .tenet:hover .tenet__glyph { transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Contact on the dark field: numbered fields, and a Khaki brief card that
+   fills in as the visitor types (site.js sets --fill 0–1 and marks rows).
+   -------------------------------------------------------------------------- */
+.contact-sec .contact__intro h2 { color: var(--color-ivory); }
+
+.contact-sec .field__label { color: var(--color-ivory); font-weight: 400; }
+
+.field__num {
+  margin-right: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-style: italic;
+  color: var(--color-sky);
+}
+
+.contact-sec .field__control {
+  border-color: rgba(247, 243, 236, 0.5);
+  background-color: rgba(247, 243, 236, 0.06);
+  color: var(--color-ivory);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.contact-sec .field__control:hover { border-color: var(--color-ivory); }
+.contact-sec .field__control:focus { border-color: var(--color-sky); background-color: rgba(247, 243, 236, 0.1); }
+.contact-sec .field__control option { color: var(--color-charcoal); background-color: var(--color-ivory); }
+.contact-sec .field__control--select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F7F3EC' stroke-width='1.25'/%3E%3C/svg%3E");
+}
+.contact-sec .field__control[aria-invalid="true"] { border-color: var(--color-sky); }
+.contact-sec .field__error { color: var(--color-sky); }
+.contact-sec .field__hint { color: rgba(247, 243, 236, 0.8); }
+
+.contact-sec .form__actions .button {
+  background-color: var(--color-sky);
+  border-color: var(--color-sky);
+  color: var(--color-ink);
+}
+.contact-sec .form__actions .button:hover { background-color: transparent; color: var(--color-sky); }
+
+/* the success card stays light */
+.contact-sec .form-success { color: var(--color-charcoal); --heading: var(--color-burgundy); --accent: var(--color-burgundy); --focus: var(--color-burgundy); }
+.contact-sec .form-success__title { color: var(--color-burgundy); }
+
+/* The brief card */
+.brief {
+  --fill: 0;
+  position: relative;
+  max-width: 26rem;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  padding: 1.5rem 1.5rem 1.25rem;
+  background-color: var(--color-sky);
+  color: var(--color-burgundy);
+  transform: rotate(-1.5deg);
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.brief.is-ready { transform: rotate(0deg); }
+
+.brief__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.brief__top b { font-weight: 400; font-family: var(--font-display); font-size: 1.4em; }
+
+.brief__bar {
+  height: 3px;
+  margin-top: 0.75rem;
+  background-color: rgba(63, 37, 72, 0.2);
+}
+
+.brief__bar span {
+  display: block;
+  height: 100%;
+  width: calc(var(--fill) * 100%);
+  background-color: var(--color-burgundy);
+  transition: width 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.brief__rows { margin: 1rem 0 0; }
+
+.brief__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px dashed rgba(63, 37, 72, 0.45);
+}
+
+.brief__row dt { font-size: var(--step--1); font-style: italic; }
+
+.brief__row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: rgba(63, 37, 72, 0.6);
+  font-style: italic;
+}
+
+.brief__row.is-filled dd {
+  color: var(--color-ink);
+  font-style: normal;
+}
+
+.brief__row.is-filled dt::after { content: " ✓"; }
+
+.brief__foot {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+@media (min-width: 56em) {
+  .contact-sec .contact__intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brief__row.is-new dd { animation: brief-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+@keyframes brief-in {
+  from { opacity: 0; transform: translateX(-0.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief, .brief__bar span, .contact-sec .field__control { transition: none; }
 }

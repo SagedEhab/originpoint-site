@@ -53,11 +53,22 @@
     </div>
   </header>
 
-  <main id="main"><section class="page-intro section section--sky"><div class="container"><div class="folio"><span>OriginPoint / Start here</span><span>05 — 05</span></div><h1>Every good thing<br><i>starts somewhere.</i></h1><p class="page-lede">Tell us where you are and what you’re working on. We’ll suggest a sensible first step, even if that step isn’t us.</p><div class="chapter-symbol" aria-hidden="true">05</div></div></section><section class="section section--paper" id="contact" aria-labelledby="contact-title">
+  <main id="main"><section class="page-intro section section--sky"><div class="container"><div class="folio"><span>OriginPoint / Start here</span><span>05 — 05</span></div><h1>Every good thing<br><i>starts somewhere.</i></h1><p class="page-lede">Tell us where you are and what you’re working on. We’ll suggest a sensible first step, even if that step isn’t us.</p><div class="chapter-symbol" aria-hidden="true">05</div></div></section><section class="section section--ink contact-sec" id="contact" aria-labelledby="contact-title">
       <div class="container contact">
         <div class="contact__intro">
           <h2 id="contact-title">Start a conversation</h2>
-          <p class="section-intro">Share a few details and we’ll reply by email with a sensible first step.</p>
+          <p class="section-intro">Share a few details and we’ll reply by email with a sensible first step. Your brief takes shape as you type.</p>
+          <aside class="brief" aria-hidden="true" data-brief-card>
+            <div class="brief__top"><span>Your brief</span><span><b data-brief-count>0</b> of 4 ready</span></div>
+            <div class="brief__bar"><span></span></div>
+            <dl class="brief__rows">
+              <div class="brief__row" data-brief="name"><dt>From</dt><dd data-empty="Your name">Your name</dd></div>
+              <div class="brief__row" data-brief="email"><dt>Reply to</dt><dd data-empty="you@company.com">you@company.com</dd></div>
+              <div class="brief__row" data-brief="stage"><dt>Stage</dt><dd data-empty="Not chosen yet">Not chosen yet</dd></div>
+              <div class="brief__row" data-brief="message"><dt>The idea</dt><dd data-empty="A line or two about it">A line or two about it</dd></div>
+            </dl>
+            <p class="brief__foot">Origin<i>Point</i> · Clarity at the starting line.</p>
+          </aside>
         </div>
 
         <div class="contact__panel">
@@ -68,19 +79,19 @@
             <p class="form__note">All fields are required. We’ll read your message and reply by email, and you can download a copy as a brief.</p>
 
             <div class="field">
-              <label class="field__label" for="name">Your name</label>
+              <label class="field__label" for="name"><span class="field__num" aria-hidden="true">01</span>Your name</label>
               <input class="field__control" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
               <p class="field__error" id="name-error" hidden></p>
             </div>
 
             <div class="field">
-              <label class="field__label" for="email">Email address</label>
+              <label class="field__label" for="email"><span class="field__num" aria-hidden="true">02</span>Email address</label>
               <input class="field__control" id="email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="email-error">
               <p class="field__error" id="email-error" hidden></p>
             </div>
 
             <div class="field">
-              <label class="field__label" for="stage">What stage are you at?</label>
+              <label class="field__label" for="stage"><span class="field__num" aria-hidden="true">03</span>What stage are you at?</label>
               <select class="field__control field__control--select" id="stage" name="stage" required aria-describedby="stage-error">
                 <option value="" selected disabled>Choose one</option>
                 <option>Just an idea</option>
@@ -92,7 +103,7 @@
             </div>
 
             <div class="field">
-              <label class="field__label" for="message">Message</label>
+              <label class="field__label" for="message"><span class="field__num" aria-hidden="true">04</span>Message</label>
               <p class="field__hint" id="message-hint">A few lines about your idea or business is plenty.</p>
               <textarea class="field__control field__control--textarea" id="message" name="message" rows="5" required aria-describedby="message-hint message-error"></textarea>
               <p class="field__error" id="message-error" hidden></p>

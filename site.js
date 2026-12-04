@@ -434,6 +434,32 @@
         if (event.target.name === "stage") validate("stage");
       });
 
+      // The brief card beside the form fills in as the visitor types (decorative: aria-hidden).
+      var card = document.querySelector("[data-brief-card]");
+      function updateBrief() {
+        if (!card) return;
+        var done = 0;
+        ["name", "email", "stage", "message"].forEach(function (key) {
+          var row = card.querySelector('[data-brief="' + key + '"]');
+          var dd = row.querySelector("dd");
+          var v = (form.elements[key].value || "").trim();
+          var ok = key === "email" ? EMAIL.test(v) : key === "message" ? v.length >= 10 : !!v;
+          if (key === "message" && v.length > 120) v = v.slice(0, 117).trim() + "…";
+          var was = row.classList.contains("is-filled");
+          dd.textContent = v || dd.getAttribute("data-empty");
+          row.classList.toggle("is-filled", ok);
+          if (ok && !was) { row.classList.remove("is-new"); void row.offsetWidth; row.classList.add("is-new"); }
+          if (ok) done++;
+        });
+        card.querySelector("[data-brief-count]").textContent = done;
+        card.style.setProperty("--fill", done / 4);
+        card.classList.toggle("is-ready", done === 4);
+      }
+      form.addEventListener("input", updateBrief);
+      form.addEventListener("change", updateBrief);
+      window.addEventListener("pageshow", updateBrief);
+      setTimeout(updateBrief, 0);
+
       var formError = document.getElementById("form-error");
       var submitButton = form.querySelector("button[type=submit]");
 
