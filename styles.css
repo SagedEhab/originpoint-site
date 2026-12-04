@@ -1964,3 +1964,25 @@ summary::marker{color:var(--color-burgundy)}
 
 /* Home: the system section before Why is also warm black; a hairline keeps them apart */
 .section--ink + .why { border-top: 1px solid var(--color-ink-light); }
+
+/* --------------------------------------------------------------------------
+   Per-item values (kept here, not in style="" attributes, because the
+   Content-Security-Policy in netlify.toml does not allow inline styles)
+   -------------------------------------------------------------------------- */
+.ripple__ring:nth-of-type(1), .ripple__stage:nth-child(1), .journey__stop:nth-of-type(1) { --i: 0; }
+.ripple__ring:nth-of-type(2), .ripple__stage:nth-child(2), .journey__stop:nth-of-type(2) { --i: 1; }
+.ripple__ring:nth-of-type(3), .ripple__stage:nth-child(3), .journey__stop:nth-of-type(3) { --i: 2; }
+.ripple__ring:nth-of-type(4), .ripple__stage:nth-child(4), .journey__stop:nth-of-type(4) { --i: 3; }
+.ripple__ring:nth-of-type(5), .ripple__stage:nth-child(5), .journey__stop:nth-of-type(5) { --i: 4; }
+.tenet:nth-child(1), .chapters__col:nth-child(1) { --i: 0; }
+.tenet:nth-child(2), .chapters__col:nth-child(2) { --i: 1; }
+.tenet:nth-child(3), .chapters__col:nth-child(3) { --i: 2; }
+.why__node:nth-of-type(1) { --dx:130; --dy:120; --i:0; }
+.why__node:nth-of-type(2) { --dx:-118; --dy:136; --i:1; }
+.why__node:nth-of-type(3) { --dx:-156; --dy:-36; --i:2; }
+.why__node:nth-of-type(4) { --dx:-50; --dy:-152; --i:3; }
+.why__node:nth-of-type(5) { --dx:148; --dy:-96; --i:4; }
+.chapters__scatter span:nth-child(1) { --r:-7deg; --x:4%; --y:8%; }
+.chapters__scatter span:nth-child(2) { --r:5deg; --x:52%; --y:0%; }
+.chapters__scatter span:nth-child(3) { --r:-3deg; --x:14%; --y:58%; }
+.chapters__scatter span:nth-child(4) { --r:8deg; --x:60%; --y:52%; }
