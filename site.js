@@ -233,6 +233,41 @@
       resize();
       start();
     })();
+    /* ---------- Why OriginPoint: five suppliers meet at one point ----------
+       --c (0-1) follows the section through the viewport. Reduced motion
+       keeps --c at 0: the five stay wired to the centre. */
+    (function () {
+      var why = document.querySelector("[data-why]");
+      if (!why) return;
+      var fig = why.querySelector(".why__figure") || why;
+      var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var raf = 0, listening = false;
+      function update() {
+        raf = 0;
+        var c = 0;
+        if (!rm.matches) {
+          // starts as the drawing enters the lower part of the screen, done when it reaches the middle
+          var r = fig.getBoundingClientRect(), vh = window.innerHeight;
+          c = (vh * 0.85 - r.top) / Math.max(1, vh * 0.4 + r.height / 2);
+          c = Math.min(1, Math.max(0, c));
+          c = c * c * (3 - 2 * c);
+        }
+        why.style.setProperty("--c", c.toFixed(4));
+      }
+      function request() { if (!raf) raf = requestAnimationFrame(update); }
+      function listen(on) {
+        if (on === listening) return;
+        listening = on;
+        window[on ? "addEventListener" : "removeEventListener"]("scroll", request, { passive: true });
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { listen(e[0].isIntersecting); request(); }).observe(why);
+      } else { listen(true); }
+      window.addEventListener("resize", request);
+      if (rm.addEventListener) rm.addEventListener("change", request);
+      update();
+    })();
+
     /* ---------- The ripple (process page) ----------
        --p (0-1) follows the stage list past the middle of the screen: one
        ring per stage. Listens only while on screen. Reduced motion: every

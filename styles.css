@@ -885,47 +885,108 @@ input, button, select, textarea {
 
 /* --------------------------------------------------------------------------
    8. Why OriginPoint — the Indigo field
+   Five suppliers, wired to one centre, slide into it as the section scrolls
+   past (--c 0→1, set by site.js), and the centre becomes "One point". The
+   three reasons sit beside it. Without JS or with reduced motion --c stays 0:
+   the five are shown wired to the centre, which still reads.
    -------------------------------------------------------------------------- */
-.reasons {
+.why { --c: 0; overflow: clip; }
+
+.why__grid {
   display: grid;
-  border-top: 1px solid var(--line);
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
 }
 
-.reason {
-  padding-block: 2rem;
+.why__head { margin-bottom: 0; }
+.why__head .section-intro { max-width: 30em; }
+.why .eyebrow { color: var(--color-sky); }
+
+.why__figure { justify-self: center; width: min(100%, 26rem); }
+.why__svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.why__wire {
+  stroke: var(--color-ivory);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: calc(0.45 * (1 - var(--c)));
 }
 
-.reason + .reason {
-  border-top: 1px solid var(--line);
+.why__node {
+  fill: var(--color-ivory);
+  transform: translate(calc(var(--dx) * var(--c) * 1px), calc(var(--dy) * var(--c) * 1px));
+  transform-box: view-box;
 }
 
-.reason__title {
-  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem);
+.why__node text {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  opacity: calc(1 - var(--c) * 1.6);
+}
+
+.why__core { fill: var(--color-sky); }
+
+.why__halo {
+  fill: none;
+  stroke: var(--color-sky);
+  stroke-width: 1.5;
+  opacity: var(--c);
+  transform: scale(calc(0.4 + var(--c) * 0.6));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.why__one {
+  fill: var(--color-sky);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-style: italic;
+  opacity: clamp(0, calc(var(--c) * 2 - 1), 1);
+}
+
+.why__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(247, 243, 236, 0.4);
+}
+
+.why__item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid rgba(247, 243, 236, 0.4);
+}
+
+.why__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
+  font-style: italic;
+  line-height: 0.9;
+  color: var(--color-sky);
+}
+
+.why__title {
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.1;
 }
 
-.reason__desc {
-  max-width: 24em;
-  margin-top: 0.875rem;
-}
+.why__title i { color: var(--color-sky); }
+.why__desc { max-width: 34ch; margin-top: 0.6rem; }
 
-@media (min-width: 48em) {
-  .reasons {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 56em) {
+  .why__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas: "head head" "figure list";
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
   }
 
-  .reason {
-    padding: 2.5rem 2rem 0;
-  }
-
-  .reason:first-child { padding-left: 0; }
-  .reason:last-child  { padding-right: 0; }
-
-  .reason + .reason {
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
+  .why__head   { grid-area: head; }
+  .why__figure { grid-area: figure; width: min(100%, 30rem); }
+  .why__list   { grid-area: list; }
 }
 
 
@@ -1210,7 +1271,7 @@ input, button, select, textarea {
 .hero-directory b,.giant-link>span{transition:transform 300ms cubic-bezier(.2,.7,.2,1)}
 .hero-directory a:hover b{transform:translate(5px,-5px)}
 .system-track span{transition:background-color 250ms,outline-offset 250ms}
-.cap-buttons button,
+.cap-buttons button,.system-controls button{transition:background-color 220ms,color 220ms}
 .cap-buttons button:not([aria-pressed=true]):hover{color:var(--color-sky)}
 
 summary::marker{color:var(--color-burgundy)}
@@ -1231,7 +1292,11 @@ summary::marker{color:var(--color-burgundy)}
 
 /* Display face wherever the page sets large or numeric type */
 .logo, .giant-link, .cover__lockup, .cover__tag, .service__index, .system-number,
-.fold__ghost, .fold__num, .chapter-symbol, .pullquote, 
+.fold__ghost, .fold__num, .chapter-symbol, .pullquote,
+.hero__title, .page-intro h1, .fold__art .lockup {
+  font-family: var(--font-display);
+  font-size-adjust: 0.44;
+}
 
 /* --------------------------------------------------------------------------
    Process: the journey track ("Start where you are")
