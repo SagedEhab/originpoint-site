@@ -1805,3 +1805,43 @@ summary::marker{color:var(--color-burgundy)}
 @media (prefers-reduced-motion: reduce) {
   .faq .faq__item, .faq__icon { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Process roadmap on the Indigo field: Khaki marks the path you have chosen,
+   ivory carries the rest.
+   -------------------------------------------------------------------------- */
+.roadmap .eyebrow,
+.roadmap .section-head h2 i { color: var(--color-sky); }
+
+.roadmap .journey__line { background-color: rgba(247, 243, 236, 0.35); }
+.roadmap .journey__fill { background-color: var(--color-sky); }
+.roadmap .journey__stop { color: var(--color-ivory); }
+.roadmap .journey__n { color: var(--color-sky); }
+.roadmap .journey__dot { border-color: var(--color-ivory); background-color: var(--color-plate); }
+.roadmap .journey__stop.is-past .journey__dot { border-color: var(--color-sky); background-color: var(--color-sky); }
+.roadmap .journey__stop[aria-pressed="true"] .journey__dot {
+  border-color: var(--color-sky);
+  background-color: var(--color-sky);
+  box-shadow: 0 0 0 4px var(--color-plate), 0 0 0 5px var(--color-sky);
+}
+.roadmap .journey__stop[aria-pressed="true"] .journey__name { color: var(--color-sky); }
+
+.roadmap .journey__result { border-top-color: rgba(247, 243, 236, 0.4); }
+.roadmap .journey__big { color: var(--color-sky); }
+.roadmap .journey__title { color: var(--color-ivory); }
+
+.roadmap .journey__card--now { background-color: var(--color-sky); color: var(--color-ink); }
+.roadmap .journey__card--now h4 { color: var(--color-burgundy); }
+.roadmap .journey__card--later {
+  border-color: rgba(247, 243, 236, 0.6);
+  background-color: rgba(247, 243, 236, 0.06);
+  color: var(--color-ivory);
+}
+.roadmap .journey__card--later h4 { color: var(--color-sky); }
+
+.roadmap .journey__cta {
+  background-color: var(--color-sky);
+  border-color: var(--color-sky);
+  color: var(--color-ink);
+}
+.roadmap .journey__cta:hover { background-color: transparent; color: var(--color-sky); }
