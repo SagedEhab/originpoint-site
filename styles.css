@@ -225,6 +225,9 @@ input, button, select, textarea {
 .logo--large {
   font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
 }
+.site-header .logo {
+  font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.25rem);
+}
 
 @media (min-width: 40em) {
   .logo { font-size: 1.5rem; }
