@@ -502,11 +502,14 @@
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(Object.fromEntries(new FormData(form)))
         }).then(function (response) {
-          if (response.ok) {
-            showSuccess();
-          } else {
-            showError("Something went wrong sending your message. Please try again, or email us at shado@originpointeg.com and saged@originpointeg.com.");
-          }
+          // FormSubmit can answer 200 with success "false" when nothing was delivered, so check both.
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            if (response.ok && String(data.success) === "true") {
+              showSuccess();
+            } else {
+              showError("Something went wrong sending your message. Please try again, or email us at shado@originpointeg.com and saged@originpointeg.com.");
+            }
+          });
         }).catch(function () {
           showError("We couldn’t reach the server. Please check your connection and try again, or email us at shado@originpointeg.com and saged@originpointeg.com.");
         });
