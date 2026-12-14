@@ -496,20 +496,17 @@
         formError.hidden = true;
         submitButton.disabled = true;
 
-        // FormSubmit: emails shado@ and saged@ directly (first submission needs a one-time activation email).
-        fetch("https://formsubmit.co/ajax/shado@originpointeg.com", {
+        // Netlify Forms: POST the whole form (incl. form-name) url-encoded to this origin.
+        fetch("/", {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString()
         }).then(function (response) {
-          // FormSubmit can answer 200 with success "false" when nothing was delivered, so check both.
-          return response.json().catch(function () { return {}; }).then(function (data) {
-            if (response.ok && String(data.success) === "true") {
-              showSuccess();
-            } else {
-              showError("Something went wrong sending your message. Please try again, or email us at shado@originpointeg.com and saged@originpointeg.com.");
-            }
-          });
+          if (response.ok) {
+            showSuccess();
+          } else {
+            showError("Something went wrong sending your message. Please try again, or email us at shado@originpointeg.com and saged@originpointeg.com.");
+          }
         }).catch(function () {
           showError("We couldn’t reach the server. Please check your connection and try again, or email us at shado@originpointeg.com and saged@originpointeg.com.");
         });

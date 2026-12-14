@@ -16,5 +16,5 @@
     Cross-Origin-Opener-Policy = "same-origin"
     # The one inline script on every page is allowed by its sha256 hash, so we
     # avoid 'unsafe-inline'. Google Fonts (CSS + font files) and the data: URI
-    # favicon are allowed explicitly; the contact form sends to formsubmit.co.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+    # favicon are allowed explicitly; the contact form posts back to this origin.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
