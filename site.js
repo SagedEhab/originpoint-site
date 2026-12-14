@@ -505,10 +505,10 @@
           if (response.ok) {
             showSuccess();
           } else {
-            showError("Something went wrong sending your message. Please try again, or email us at hello@originpointeg.com.");
+            showError("Something went wrong sending your message. Please try again, or email us at shado@originpointeg.com.");
           }
         }).catch(function () {
-          showError("We couldn’t reach the server. Please check your connection and try again, or email us at hello@originpointeg.com.");
+          showError("We couldn’t reach the server. Please check your connection and try again, or email us at shado@originpointeg.com.");
         });
       });
     })();
