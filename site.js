@@ -496,13 +496,13 @@
         formError.hidden = true;
         submitButton.disabled = true;
 
-        // Netlify Forms: POST the whole form (incl. form-name) url-encoded to this origin.
-        fetch("/", {
+        // FormSubmit: emails shado@ and saged@ directly (first submission needs a one-time activation email).
+        fetch("https://formsubmit.co/ajax/shado@originpointeg.com", {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(new FormData(form)).toString()
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
         }).then(function (response) {
-          if (response.status === 200) {
+          if (response.ok) {
             showSuccess();
           } else {
             showError("Something went wrong sending your message. Please try again, or email us at hello@originpointeg.com.");
