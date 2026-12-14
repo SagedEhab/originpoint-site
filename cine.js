@@ -82,6 +82,7 @@
   var fin = root.querySelector('.cine__final');
   var finLogo = fin.querySelector('.cine__logo');
   var finImg = fin.querySelector('.cine__logo-img');
+  var finWord = fin.querySelector('.cine__word');
   var finU = fin.querySelector('.cine__ripple .u'), finL = fin.querySelector('.cine__ripple .l');
   var finEye = fin.querySelector('.cine__eyebrow'), finH = fin.querySelector('.cine__h');
   var finAct = fin.querySelector('.cine__actions');
@@ -89,20 +90,38 @@
   var IW = 1920, IH = 1080, AR = IW / IH;
   var NF = 48;
   // The official logo, for the engraving on the plinth (loaded when the engine starts)
-  var logoImg = new Image();
+  var logoImg = document.createElement('canvas');   // the mark and the name, composed once loaded
+  logoImg.width = 0;
+  var markImg = new Image();
   var logoLight = null;     // the same lockup in warm ivory, for the engraved highlight
-  logoImg.decoding = 'async';
-  logoImg.onload = function () {
+  markImg.decoding = 'async';
+  markImg.onload = function () {
+    var fonts = document.fonts
+      ? Promise.all([document.fonts.load('700 100px "Cormorant Garamond"'), document.fonts.load('italic 400 100px "Cormorant Garamond"')])
+      : Promise.resolve();
+    fonts.then(composeLogo, composeLogo);
+  };
+  function composeLogo() {
     try {
+      var cw = 1684, ch = 945, face = 'px "Cormorant Garamond", Georgia, serif';
+      logoImg.width = cw; logoImg.height = ch;
+      var g = logoImg.getContext('2d');
+      g.drawImage(markImg, cw * 0.31, 0, cw * 0.38, cw * 0.38 * 405 / 564);
+      g.fillStyle = '#3F2548';
+      g.font = '700 100' + face; var w1 = g.measureText('Origin').width;
+      g.font = 'italic 400 100' + face; var w2 = g.measureText('Point').width;
+      var k = cw * 0.92 / (w1 + w2 + 3), x = (cw - (w1 + w2 + 3) * k) / 2;
+      g.font = '700 ' + 100 * k + face; g.fillText('Origin', x, ch - 90);
+      g.font = 'italic 400 ' + 100 * k + face; g.fillText('Point', x + (w1 + 3) * k, ch - 90);
       logoLight = document.createElement('canvas');
-      logoLight.width = logoImg.naturalWidth; logoLight.height = logoImg.naturalHeight;
+      logoLight.width = cw; logoLight.height = ch;
       var lc = logoLight.getContext('2d');
       lc.drawImage(logoImg, 0, 0);
       lc.globalCompositeOperation = 'source-in';
       lc.fillStyle = '#fff4e8'; lc.fillRect(0, 0, logoLight.width, logoLight.height);
     } catch (e) { logoLight = null; }
     dirtyKick();
-  };
+  }
 
   var mask = document.createElement('canvas');
   var mctx = mask.getContext('2d');
@@ -355,8 +374,8 @@
   var SQ = { B: [0.5625 * IW, 0.604 * IH], C: [0.690 * IW, 0.648 * IH], A: [0.470 * IW, 0.643 * IH] };
 
   function drawEngraving(p, a) {
-    if (a < 0.01 || !logoImg.naturalWidth) return;
-    var iw = logoImg.naturalWidth, ih = logoImg.naturalHeight;
+    if (a < 0.01 || !logoImg.width) return;
+    var iw = logoImg.width, ih = logoImg.height;
     var B = SQ.B, U = [SQ.C[0] - B[0], SQ.C[1] - B[1]], V = [SQ.A[0] - B[0], SQ.A[1] - B[1]];
     var s = 0.80 / iw, ox = 0.10, oy = 0.5 - (ih * s) / 2;     // 80 % of the square's width, centred
     ctx.save();
@@ -539,8 +558,9 @@
     var strokeA = 1 - sstep(p, 0.965, 0.99);
     finU.style.opacity = strokeA.toFixed(3); finL.style.opacity = strokeA.toFixed(3);
     var rev = sstep(p, 0.925, 0.972);
-    finImg.style.opacity = rev > 0 ? '1' : '0';
-    finImg.style.clipPath = 'inset(-2% ' + ((1 - rev) * 104).toFixed(2) + '% -2% 0)';
+    var clip = 'inset(-20% ' + ((1 - rev) * 104).toFixed(2) + '% -20% -4%)';
+    finImg.style.opacity = finWord.style.opacity = rev > 0 ? '1' : '0';
+    finImg.style.clipPath = finWord.style.clipPath = clip;
     finLogo.style.opacity = sstep(p, 0.888, 0.905).toFixed(3);
     finLogo.style.transform = 'translate3d(0,' + (logoDy * (1 - sstep(p, 0.94, 0.985))).toFixed(1) + 'px,0)';
     veil.style.opacity = sstep(p, 0.925, 0.965).toFixed(3);
@@ -635,7 +655,7 @@
     if (started || failed) return;
     started = true;
     useSmall = tallMq.matches || window.innerWidth < 900;
-    logoImg.src = logoEl.currentSrc || logoEl.getAttribute('src');
+    markImg.src = logoEl.currentSrc || logoEl.getAttribute('src');
     layout();
     loadAll();
     kick();

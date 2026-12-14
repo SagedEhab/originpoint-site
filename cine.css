@@ -155,7 +155,22 @@
 .cine__logo {
   position: relative;
   width: min(100%, 30rem);
-  aspect-ratio: 1684 / 945;
+  container-type: inline-size;
+  text-align: center;
+}
+
+.cine__mark {
+  position: relative;
+  width: 38%;
+  margin: 0 auto 2.5cqw;
+  aspect-ratio: 564 / 405;
+}
+
+/* The name, set exactly as the header logo is */
+.cine__word {
+  display: block;
+  font-size: 2rem;
+  font-size: 18cqw;
 }
 
 .cine__logo-img,
@@ -396,7 +411,8 @@
 
   .js .cine:not(.cine--static) .cine__ripple .u { stroke: var(--color-burgundy); stroke-width: 12; }
   .js .cine:not(.cine--static) .cine__ripple .l { stroke: var(--color-sky); stroke-width: 5; }
-  .js .cine:not(.cine--static) .cine__logo-img { opacity: 0; }
+  .js .cine:not(.cine--static) .cine__logo-img,
+  .js .cine:not(.cine--static) .cine__word { opacity: 0; }
 
   .js .cine:not(.cine--static) .cine__final .cine__eyebrow,
   .js .cine:not(.cine--static) .cine__final .cine__h,
