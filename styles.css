@@ -938,12 +938,15 @@ input, button, select, textarea {
   transform-box: view-box;
 }
 
-/* names stay readable for most of the journey, then fade as they arrive */
+/* the words leave their dots and flow down into the name (--tx/--ty end them
+   on top of it), fading only as they arrive */
 .why__node text {
   font-family: var(--font-serif);
   font-size: 21px;
   font-style: italic;
-  opacity: clamp(0, (0.85 - var(--c)) / 0.3, 1);
+  --m: clamp(0, var(--c) * 1.2, 1);
+  transform: translate(calc(var(--tx) * var(--m) * 1px), calc(195px * var(--m)));
+  opacity: clamp(0, (0.86 - var(--c)) / 0.16, 1);
 }
 
 .why__core { fill: var(--color-sky); }
@@ -967,7 +970,11 @@ input, button, select, textarea {
   font-family: var(--font-display);
   font-size: 46px;
   letter-spacing: -0.015em;
-  opacity: clamp(0, calc(var(--c) * 2 - 1), 1);
+  /* forms where the words meet, settling to size */
+  opacity: clamp(0, (var(--c) - 0.66) * 4, 1);
+  transform: scale(calc(1.25 - clamp(0, (var(--c) - 0.66) * 3, 1) * 0.25));
+  transform-box: fill-box;
+  transform-origin: center;
 }
 /* the name, lettered as the logo is */
 .why__origin { font-weight: 700; }
@@ -1989,11 +1996,11 @@ summary::marker{color:var(--color-burgundy)}
 .tenet:nth-child(1), .chapters__col:nth-child(1) { --i: 0; }
 .tenet:nth-child(2), .chapters__col:nth-child(2) { --i: 1; }
 .tenet:nth-child(3), .chapters__col:nth-child(3) { --i: 2; }
-.why__node:nth-of-type(1) { --dx:130; --dy:120; --i:0; }
-.why__node:nth-of-type(2) { --dx:-118; --dy:136; --i:1; }
-.why__node:nth-of-type(3) { --dx:-156; --dy:-36; --i:2; }
-.why__node:nth-of-type(4) { --dx:-50; --dy:-152; --i:3; }
-.why__node:nth-of-type(5) { --dx:148; --dy:-96; --i:4; }
+.why__node:nth-of-type(1) { --dx:130; --dy:120; --tx:59; --i:0; }
+.why__node:nth-of-type(2) { --dx:-118; --dy:136; --tx:-64; --i:1; }
+.why__node:nth-of-type(3) { --dx:-156; --dy:-36; --tx:-46; --i:2; }
+.why__node:nth-of-type(4) { --dx:-50; --dy:-152; --tx:-51; --i:3; }
+.why__node:nth-of-type(5) { --dx:148; --dy:-96; --tx:34; --i:4; }
 .chapters__scatter span:nth-child(1) { --r:-7deg; --x:4%; --y:8%; }
 .chapters__scatter span:nth-child(2) { --r:5deg; --x:52%; --y:0%; }
 .chapters__scatter span:nth-child(3) { --r:-3deg; --x:14%; --y:58%; }
