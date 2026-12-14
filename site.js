@@ -467,6 +467,7 @@
       function showSuccess() {
         window.__brief = "OriginPoint — Project brief\n\n" + ["name", "email", "stage", "message"].map(function (key) { return key.charAt(0).toUpperCase() + key.slice(1) + ": " + form.elements[key].value.trim(); }).join("\n\n");
         document.getElementById("brief-preview").textContent = window.__brief;
+        document.getElementById("email-brief").href = "mailto:shado@originpointeg.com,saged@originpointeg.com?subject=" + encodeURIComponent("OriginPoint brief from " + form.elements.name.value.trim()) + "&body=" + encodeURIComponent(window.__brief);
         var firstName = form.elements.name.value.trim().split(/\s+/)[0];
         success.querySelector("[data-success-name]").textContent = ", " + firstName;
         form.hidden = true;
