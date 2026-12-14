@@ -895,7 +895,7 @@ input, button, select, textarea {
 /* --------------------------------------------------------------------------
    8. Why OriginPoint — warm black
    Five suppliers, wired to one centre, slide into it as the section scrolls
-   past (--c 0→1, set by site.js), and the centre becomes "One point". The
+   past (--c 0→1, set by site.js), and the name appears below the rings. The
    three reasons sit beside it. Without JS or with reduced motion --c stays 0:
    the five are shown wired to the centre, which still reads.
    -------------------------------------------------------------------------- */
@@ -965,10 +965,13 @@ input, button, select, textarea {
 .why__one {
   fill: var(--color-sky);
   font-family: var(--font-display);
-  font-size: 32px;
-  font-style: italic;
+  font-size: 46px;
+  letter-spacing: -0.015em;
   opacity: clamp(0, calc(var(--c) * 2 - 1), 1);
 }
+/* the name, lettered as the logo is */
+.why__origin { font-weight: 700; }
+.why__point { font-style: italic; font-weight: 400; }
 
 .why__list {
   margin: 0;
