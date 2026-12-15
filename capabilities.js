@@ -61,7 +61,7 @@
     return b;
   });
   bar.appendChild(idx);
-  bar.appendChild(el("a", "wall__more", "Talk to us ↗")).setAttribute("href", "contact.html");
+  bar.appendChild(el("a", "wall__more", "Talk to us ↗︎")).setAttribute("href", "contact.html");
 
   var stage = el("div", "wall__stage");
   stage.appendChild(el("div", "wall__path",
@@ -94,7 +94,7 @@
   var caps = data.map(function (d) {
     var c = el("div", "cap",
       '<p class="cap__desc">' + d.desc + '</p><p class="cap__foot"><span class="cap__stage">' + d.stage +
-      '</span><a href="' + d.href + '">Talk about this ↗</a></p>');
+      '</span><a href="' + d.href + '">Talk about this ↗︎</a></p>');
     caption.appendChild(c);
     return c;
   });
