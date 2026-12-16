@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — OriginPoint</title>
+  <link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin">
+  <main class="admin__main">
+    <h1>Site visits</h1>
+
+    <form id="login" class="admin__login">
+      <label for="password">Admin password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="status" role="status"></p>
+
+    <section id="report" hidden>
+      <dl id="totals" class="admin__totals"></dl>
+      <h2>By page</h2>
+      <table>
+        <thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead>
+        <tbody id="pages"></tbody>
+      </table>
+      <h2>By day</h2>
+      <table>
+        <thead><tr><th scope="col">Day</th><th scope="col">Visitors</th><th scope="col">Views</th></tr></thead>
+        <tbody id="days"></tbody>
+      </table>
+      <p>Visitors are counted once per day. Visits from this browser are not counted from now on.</p>
+      <button id="signout" type="button">Sign out</button>
+    </section>
+  </main>
+</body>
+</html>

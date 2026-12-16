@@ -636,3 +636,12 @@
   reduced.addEventListener('change',()=>{stop();pulses=[];tilt={x:0,y:0};draw();start()});
   resize();start();
 })();
+
+/* Visit count for the admin page. No cookies. */
+(function () {
+  if (/^(localhost|127\.0\.0\.1)?$/.test(location.hostname)) return;
+  try { if (localStorage.getItem("op-no-count")) return; } catch (e) {}
+  var page = location.pathname.replace(/^\/|\.html$|\/$/g, "") || "home";
+  if (page === "index") page = "home";
+  if (navigator.sendBeacon) navigator.sendBeacon("/api/hit", page);
+})();
