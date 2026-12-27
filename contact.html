@@ -74,8 +74,8 @@
         </div>
 
         <div class="contact__panel">
-          <!-- Submits to Netlify Forms; email notifications to shado@ and saged@ are set in the Netlify dashboard. JS posts in the background and still builds a downloadable brief. -->
-          <form class="form" id="contact-form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+          <!-- Submissions are saved to the private inbox; the downloadable and email briefs remain available. -->
+          <form class="form" id="contact-form" name="contact" method="POST" action="/api/contact">
             <input type="hidden" name="form-name" value="contact">
             <input type="hidden" name="subject" value="New OriginPoint enquiry">
             <p class="field--honeypot" hidden aria-hidden="true"><label>Leave this field empty if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>

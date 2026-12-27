@@ -35,6 +35,15 @@
         <tbody id="days"></tbody>
       </table>
       <p>Visitors are counted once per day. Visits from this browser are not counted from now on.</p>
+      <h2>Enquiries</h2>
+      <p>The latest 100 messages submitted through the contact form. Check this inbox for new enquiries.</p>
+      <div id="enquiries"></div>
+      <details class="admin__import">
+        <summary>Restore earlier visit totals</summary>
+        <p>Choose a statistics JSON export from the previous host. Importing the same export again does not duplicate it.</p>
+        <input id="import-file" type="file" accept="application/json,.json" aria-label="Earlier visit totals">
+        <p id="import-status" role="status"></p>
+      </details>
       <button id="signout" type="button">Sign out</button>
     </section>
   </main>

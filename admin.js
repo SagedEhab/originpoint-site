@@ -38,6 +38,24 @@
     total("Visitors today", now);
     total("Visitors in total", visitors);
     total("Page views in total", views);
+    var inbox = document.getElementById("enquiries");
+    inbox.textContent = "";
+    (data.enquiries || []).forEach(function (item) {
+      var article = document.createElement("article");
+      var heading = document.createElement("h3");
+      heading.textContent = item.name;
+      var details = document.createElement("p");
+      details.textContent = item.created_at + " / " + item.stage;
+      var email = document.createElement("a");
+      email.href = "mailto:" + encodeURIComponent(item.email);
+      email.textContent = item.email;
+      var message = document.createElement("p");
+      message.className = "admin__message";
+      message.textContent = item.message;
+      article.append(heading, details, email, message);
+      inbox.append(article);
+    });
+    if (!(data.enquiries || []).length) inbox.textContent = "No enquiries yet.";
     status.textContent = data.days.length ? "" : "No visits recorded yet.";
     form.hidden = true;
     report.hidden = false;
@@ -67,6 +85,24 @@
   document.getElementById("signout").addEventListener("click", function () {
     sessionStorage.removeItem(KEY);
     location.reload();
+  });
+  document.getElementById("import-file").addEventListener("change", async function (event) {
+    var file = event.target.files[0];
+    if (!file) return;
+    var feedback = document.getElementById("import-status");
+    feedback.textContent = "Restoring earlier totals.";
+    try {
+      if (file.size > 100000) throw new Error("The statistics export is too large.");
+      var response = await fetch("/api/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + encodeURIComponent(sessionStorage.getItem(KEY) || "") },
+        body: await file.text()
+      });
+      var result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      feedback.textContent = "Earlier totals restored.";
+      load(sessionStorage.getItem(KEY));
+    } catch (error) { feedback.textContent = error.message || "Could not restore the totals."; }
   });
   if (sessionStorage.getItem(KEY)) load(sessionStorage.getItem(KEY));
 })();

@@ -496,8 +496,8 @@
         formError.hidden = true;
         submitButton.disabled = true;
 
-        // Netlify Forms: POST the whole form (incl. form-name) url-encoded to this origin.
-        fetch("/", {
+        // Save the enquiry in the private admin inbox.
+        fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams(new FormData(form)).toString()

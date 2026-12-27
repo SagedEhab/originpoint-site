@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS visitors (
+  day TEXT NOT NULL,
+  visitor TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day, visitor)
+);
+CREATE TABLE IF NOT EXISTS page_views (
+  day TEXT NOT NULL,
+  page TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day, page)
+);
+CREATE TABLE IF NOT EXISTS request_limits (
+  key TEXT PRIMARY KEY,
+  bucket INTEGER NOT NULL,
+  count INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS imported_days (
+  day TEXT PRIMARY KEY,
+  visitors INTEGER NOT NULL,
+  views INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS imported_pages (
+  page TEXT PRIMARY KEY,
+  views INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS enquiries (
+  id TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  stage TEXT NOT NULL,
+  message TEXT NOT NULL
+);
