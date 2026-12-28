@@ -8,7 +8,7 @@ and contact enquiries. The admin page remains at `/admin` (or `/admin.html`).
 
 1. Run `npm run test:cloudflare` and `npm run build:cloudflare`.
 2. Create a D1 database named `originpoint-visits` on the Workers Free plan.
-3. Execute `cloudflare/schema.sql` in its console.
+3. Execute `cloudflare/schema.sql` and `cloudflare/notifications.sql` in its console.
 4. Create a Pages project named `originpoint-site` using Direct Upload. Upload only
    `dist-cloudflare/`, including `_worker.js`, `_routes.json` and `_headers`.
 5. Add a production D1 binding named `VISITS` pointing to `originpoint-visits`.
@@ -47,9 +47,23 @@ Netlify period and this migration are on different days.
 
 `/api/contact` validates and saves enquiries in D1. The authenticated admin page
 shows the latest 100 messages. The downloadable and email brief buttons remain.
-Netlify Forms' automatic email notifications do not run on Cloudflare; check the
-admin inbox or separately configure an email delivery provider. Existing Netlify
-form submissions remain in the old account.
+The private `originpoint-contact-notifier` Worker sends notifications to the
+verified destinations `saged@originpointeg.com` and `shado@originpointeg.com` using
+Cloudflare Email Service on the Workers Free plan. Configure the sending domain
+first, verify both destinations, then deploy with
+`wrangler deploy --config cloudflare/wrangler-notifier.jsonc`. Bind that service to
+Pages as `NOTIFIER` and redeploy Pages. This does not change Zoho's inbound MX.
+
+Every new enquiry and its two recipient notifications are saved atomically.
+Immediate service-bound delivery is backed by a durable outbox and a five-minute
+scheduled retry. A two-minute claim prevents concurrent retry jobs sending the
+same pending row. Failed sends back off up to one hour. Successfully accepted
+sends are not retried. As with most email queues, a rare database failure after
+the mail service accepts a message can cause a duplicate notification.
+
+The admin inbox displays how many recipients have been accepted for delivery.
+This status means Cloudflare accepted the send; mailbox arrival is confirmed in
+Email Service Activity. Existing Netlify form submissions remain in the old account.
 
 ## Cost and rollback
 

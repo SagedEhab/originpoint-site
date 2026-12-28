@@ -58,12 +58,13 @@ async function rateLimit(db, key, maximum, seconds = 60) {
 }
 
 async function stats(db) {
-  const [days, pages, importedDays, importedPages, enquiries] = await db.batch([
+  const [days, pages, importedDays, importedPages, enquiries, notifications] = await db.batch([
     db.prepare("SELECT day, COUNT(*) AS visitors, SUM(views) AS views FROM visitors GROUP BY day ORDER BY day"),
     db.prepare("SELECT page, SUM(views) AS views FROM page_views GROUP BY page"),
     db.prepare("SELECT day, visitors, views FROM imported_days ORDER BY day"),
     db.prepare("SELECT page, views FROM imported_pages"),
-    db.prepare("SELECT id, created_at, name, email, stage, message FROM enquiries ORDER BY created_at DESC LIMIT 100")
+    db.prepare("SELECT id, created_at, name, email, stage, message FROM enquiries ORDER BY created_at DESC LIMIT 100"),
+    db.prepare("SELECT enquiry_id, COUNT(*) AS total, SUM(CASE WHEN sent_at IS NOT NULL THEN 1 ELSE 0 END) AS accepted FROM email_notifications WHERE enquiry_id IN (SELECT id FROM enquiries ORDER BY created_at DESC LIMIT 100) GROUP BY enquiry_id")
   ]);
   const byDay = new Map();
   for (const row of [...days.results, ...importedDays.results]) {
@@ -74,7 +75,9 @@ async function stats(db) {
   }
   const byPage = {};
   for (const row of [...pages.results, ...importedPages.results]) byPage[row.page] = (byPage[row.page] || 0) + row.views;
-  return { days: [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day)), pages: byPage, enquiries: enquiries.results };
+  const status = new Map(notifications.results.map((row) => [row.enquiry_id, {accepted: row.accepted, total: row.total}]));
+  return { days: [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day)), pages: byPage,
+    enquiries: enquiries.results.map((item) => ({...item, notifications: status.get(item.id)})) };
 }
 
 // An idempotent bridge for the old Netlify totals; it never replaces new visits.
@@ -96,7 +99,7 @@ async function importStats(request, db) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const path = url.pathname;
@@ -140,8 +143,18 @@ export default {
       if (!name || name.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
           !STAGES.has(stage) || !message || message.length > 10000) return json({ error: "Please check your name, email, stage and message." }, 400);
       if (!await rateLimit(env.VISITS, `contact:${client}`, 5, 3600)) return json({ error: "Please email us directly or try again later." }, 429);
-      await env.VISITS.prepare("INSERT INTO enquiries (id, created_at, name, email, stage, message) VALUES (?, ?, ?, ?, ?, ?)")
-        .bind(crypto.randomUUID(), new Date().toISOString(), ...values).run();
+      const id = crypto.randomUUID();
+      await env.VISITS.batch([
+        env.VISITS.prepare("INSERT INTO enquiries (id, created_at, name, email, stage, message) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(id, new Date().toISOString(), ...values),
+        ...["saged@originpointeg.com", "shado@originpointeg.com"].map((recipient) =>
+          env.VISITS.prepare("INSERT INTO email_notifications (enquiry_id, recipient) VALUES (?, ?)").bind(id, recipient))
+      ]);
+      // The durable outbox survives notification failures. Scheduled retries run
+      // independently, so a delivery outage never loses a submitted enquiry.
+      if (env.NOTIFIER && context) context.waitUntil(env.NOTIFIER.fetch(new Request("https://notifier/dispatch", {
+        method: "POST", body: JSON.stringify({ id })
+      })).catch(() => {}));
       return json({ saved: true });
     } catch (error) {
       return json({ error: error instanceof RangeError ? "Request too large." : "Service is temporarily unavailable." }, error instanceof RangeError ? 413 : 503);

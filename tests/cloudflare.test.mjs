@@ -3,16 +3,19 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import worker from "../cloudflare/worker.mjs";
+import { dispatch } from "../cloudflare/notifier.mjs";
 
 function setup() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(readFileSync(new URL("../cloudflare/schema.sql", import.meta.url), "utf8"));
+  sqlite.exec(readFileSync(new URL("../cloudflare/notifications.sql", import.meta.url), "utf8"));
   function prepare(sql) {
     let args = [];
     const statement = {
       bind(...values) { args = values; return statement; },
       async first() { return sqlite.prepare(sql).get(...args) || null; },
       async run() { sqlite.prepare(sql).run(...args); return { success: true }; },
+      async all() { return { results: sqlite.prepare(sql).all(...args) }; },
       execute() { return { results: sqlite.prepare(sql).all(...args) }; }
     };
     return statement;
@@ -95,4 +98,25 @@ test("static assets remain available when the database is unavailable", async ()
   delete env.VISITS;
   assert.equal(await (await worker.fetch(new Request("https://originpointeg.com/"), env)).text(), "Static asset");
   assert.equal((await worker.fetch(new Request("https://originpointeg.com/api/stats"), env)).status, 503);
+});
+
+test("enquiries queue both notifications; accepted sends are not resent and failed recipients retry", async () => {
+  const { request, env, sqlite } = setup();
+  await request("/api/contact", {method:"POST",body:new URLSearchParams({name:"Test Founder",email:"founder@example.com",stage:"Pre-launch",message:"Notification test"})});
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM email_notifications').get().n,2);
+  const sent=[];
+  env.EMAIL={async send(message){
+    assert.equal(message.replyTo,'founder@example.com');
+    if(message.to==='shado@originpointeg.com') throw Object.assign(new Error('Unverified'),{code:'E_RECIPIENT_PLAN_RESTRICTED'});
+    sent.push(message.to);return {messageId:'test-message'};
+  }};
+  assert.equal((await dispatch(env)).accepted,1);
+  assert.equal((await dispatch(env)).accepted,0);
+  assert.deepEqual(sent,['saged@originpointeg.com']);
+  assert.equal(sqlite.prepare("SELECT last_error FROM email_notifications WHERE recipient='shado@originpointeg.com'").get().last_error,'E_RECIPIENT_PLAN_RESTRICTED');
+  sqlite.exec("UPDATE email_notifications SET next_attempt_at=0 WHERE sent_at IS NULL");
+  env.EMAIL.send=async(message)=>{sent.push(message.to);return {messageId:'retry-message'};};
+  assert.equal((await dispatch(env)).accepted,1);
+  assert.deepEqual(sent,['saged@originpointeg.com','shado@originpointeg.com']);
+  assert.equal((await dispatch(env)).accepted,0);
 });

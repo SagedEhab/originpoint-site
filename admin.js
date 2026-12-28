@@ -53,6 +53,12 @@
       message.className = "admin__message";
       message.textContent = item.message;
       article.append(heading, details, email, message);
+      if (item.notifications) {
+        var delivery = document.createElement("p");
+        delivery.textContent = "Email notifications accepted for delivery: " + item.notifications.accepted + " of " + item.notifications.total + ".";
+        if (item.notifications.accepted < item.notifications.total) delivery.textContent += " Pending notifications retry automatically.";
+        article.append(delivery);
+      }
       inbox.append(article);
     });
     if (!(data.enquiries || []).length) inbox.textContent = "No enquiries yet.";
